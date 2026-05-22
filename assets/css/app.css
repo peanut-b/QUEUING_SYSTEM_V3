@@ -1,0 +1,253 @@
+/* Custom styles for Queue Management System */
+
+/* Kiosk full-screen viewport */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+body.admin-mode {
+    overflow: auto !important;
+    height: 100vh;
+}
+
+body.admin-mode aside {
+    overflow-y: auto;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+body.admin-mode aside nav {
+    position: relative;
+    z-index: 10;
+}
+
+body.admin-mode main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+body.kiosk-mode {
+    overflow: hidden;
+    -webkit-overflow-scrolling: auto;
+    touch-action: manipulation;
+}
+
+/* No scrollbars on kiosk */
+body.kiosk-mode * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+body.kiosk-mode *::-webkit-scrollbar {
+    display: none;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar {
+    -ms-overflow-style: none !important;
+    scrollbar-width: none !important;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* Ticket number large font */
+.text-ticket-number {
+    font-size: min(4rem, 15vw);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* Smooth slide-in animation */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-in-right {
+    animation: slideInRight 0.4s ease-out;
+}
+
+.animate-slide-in-up {
+    animation: slideInUp 0.3s ease-out;
+}
+
+/* Pulse animation for “Now Serving" card */
+@keyframes pulse-bg {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(236, 72, 153, 0.4);
+        transform: scale(1);
+    }
+    50% {
+        box-shadow: 0 0 0 15px rgba(236, 72, 153, 0);
+        transform: scale(1.02);
+    }
+}
+
+.animate-pulse-card {
+    animation: pulse-bg 2.5s ease-in-out infinite;
+}
+
+/* Progress bar for modal countdown */
+.progress-bar {
+    height: 4px;
+    transition: width 0.1s linear;
+}
+
+/* Print styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .print-content,
+    .print-content * {
+        visibility: visible;
+    }
+
+    .print-content {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        padding: 1rem;
+    }
+
+    button,
+    .no-print {
+        display: none !important;
+    }
+}
+
+/* Touch highlight removal for kiosk */
+.kiosk-mode button,
+.kiosk-mode .tap-target,
+.kiosk-mode input,
+.kiosk-mode select,
+.kiosk-mode label,
+.kiosk-mode [role="button"],
+.kiosk-mode [onclick] {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+/* Custom scrollbar styling */
+.sidebar-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: #f9a8d4 #fff1f2;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+    background: #fff1f2;
+    border-radius: 3px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+    background: #f9a8d4;
+    border-radius: 3px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+    background: #f472b6;
+}
+
+/* Monitor ticket number */
+.monitor-ticket {
+    font-size: min(5rem, 12vw);
+    letter-spacing: 2px;
+}
+
+/* Category card transitions */
+.category-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    position: relative;
+}
+
+.category-card:hover {
+    transform: scale(1.03);
+}
+
+.category-card:active {
+    transform: scale(0.98);
+}
+
+/* Spinner overlay */
+.spinner-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.spinner {
+    width: 48px;
+    height: 48px;
+    border: 5px solid #fce7f3;
+    border-top-color: #ec4899;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Flash animation for recalling */
+@keyframes flash {
+    0%, 100% {
+        background-color: #fdf2f8;
+    }
+    50% {
+        background-color: #fbcfe8;
+    }
+}
+
+.animate-flash {
+    animation: flash 0.5s ease-in-out 3;
+}
+
+/* Drag handle for sortable */
+.drag-handle {
+    cursor: grab;
+    color: #f9a8d4;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
